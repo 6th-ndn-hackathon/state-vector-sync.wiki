@@ -21,8 +21,10 @@ Previous VectorSync implementation by Wentao Shang: https://github.com/wentaosha
      * interests.
      * @param onReceivedStateVector When StateVectorSync receives a state
      * vector, this calls onReceivedStateVector(stateVector) where stateVector
-     * is the list of SyncState. The callback should send interests to fetch
-     * the application data for the unfetched sequence numbers in the sync state.
+     * is the list of SyncState of only the members whose sequence number has
+     * increased from the previous onReceivedStateVector callback. The callback
+     * should send interests to fetch the application data for the sequence
+     * numbers in the sync state.
      * NOTE: The library will log any exceptions thrown by this callback, but for
      * better error handling the callback should catch and properly handle any
      * exceptions.
